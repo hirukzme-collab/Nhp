@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nipuni ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff4b6e,#ff758c,#ff9a9e,#fad0c4);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+text-align:center;
+padding:20px;
+z-index:2;
+}
+
+h1{
+color:white;
+font-size:2.4rem;
+animation:pulse 1.5s infinite;
+}
+
+p{
+color:white;
+font-size:1.3rem;
+margin:20px 0;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+.btns{
+margin-top:30px;
+position:relative;
+height:150px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:40px;
+font-size:1.1rem;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+#yesBtn{
+background:white;
+color:#ff4b6e;
+animation:bounce 2s infinite;
+}
+
+#noBtn{
+background:#ff4b6e;
+color:white;
+position:absolute;
+left:180px;
+top:0;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+#success{
+display:none;
+text-align:center;
+padding:20px;
+}
+
+#success h1{
+font-size:3rem;
+color:white;
+}
+
+#success p{
+font-size:1.3rem;
+color:white;
+line-height:1.6;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:25px;
+animation:floatUp 8s linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+.firework{
+position:absolute;
+font-size:35px;
+animation:explode 1.5s forwards;
+pointer-events:none;
+}
+
+@keyframes explode{
+0%{
+transform:scale(0);
+opacity:1;
+}
+100%{
+transform:scale(4);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="proposal">
+<h1>Hi Nipuni ❤️</h1>
+
+<p>Will you be mine forever?</p>
+
+<div class="btns">
+<button id="yesBtn">YES ❤️</button>
+<button id="noBtn">NO 😢</button>
+</div>
+</div>
+
+<div id="success">
+<h1>❤️ YAY ❤️</h1>
+
+<p>
+Nipuni,<br><br>
+
+You just made me the happiest person alive.<br>
+
+I promise to stand beside you, support you and love you every day.<br><br>
+
+Forever Yours,<br>
+Hiruka ❤️
+</p>
+</div>
+
+<script>
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+setInterval(createHeart,250);
+
+const noBtn=document.getElementById("noBtn");
+
+function moveButton(){
+const x=Math.random()*(window.innerWidth-120);
+const y=Math.random()*(window.innerHeight-100);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+document.getElementById("yesBtn").onclick=function(){
+
+document.getElementById("proposal").style.display="none";
+document.getElementById("success").style.display="block";
+
+for(let i=0;i<40;i++){
+
+const fw=document.createElement("div");
+fw.classList.add("firework");
+fw.innerHTML="🎉";
+
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(fw);
+
+setTimeout(()=>{
+fw.remove();
+},1500);
+}
+};
+</script>
+
+</body>
+</html>
